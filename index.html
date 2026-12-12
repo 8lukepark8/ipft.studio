@@ -37,8 +37,9 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 .nav-links a{font-weight:500;font-size:.95rem;padding:10px 14px;color:var(--muted);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a[aria-current="page"]{background:transparent;border:0;border-radius:0;box-shadow:none;font-weight:700;color:var(--ink)}
-.cart-btn{margin-left:8px;border:0;background:var(--ink);color:var(--bg);font-weight:600;border-radius:999px;padding:10px 16px;min-height:42px;display:inline-flex;align-items:center;gap:8px}
-.cart-count{background:var(--bg);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.78rem;padding:0 6px}
+.cart-btn{margin-left:8px;border:0;background:transparent;color:var(--ink);padding:8px;min-height:42px;display:inline-flex;align-items:center;position:relative}
+.cart-btn svg{width:24px;height:24px;display:block}
+.cart-count{position:absolute;top:0;right:0;background:var(--ink);color:var(--bg);border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:.7rem;padding:0 5px}
 
 /* pages: one menu = one page */
 .page{animation:pageIn .32s ease both}
@@ -199,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <a href="#about" data-route="about">작가소개</a>
       <a href="#inquiry" data-route="inquiry">문의</a>
     </nav>
-    <button class="cart-btn" id="openCart" type="button" hidden>장바구니 <span class="cart-count" id="cartCount">0</span></button>
+    <button class="cart-btn" id="openCart" type="button" hidden aria-label="장바구니" title="장바구니"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
