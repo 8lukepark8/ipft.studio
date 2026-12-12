@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 
 /* home */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 72px}
-.hero h1{font-size:clamp(1.15rem,3vw,2.15rem);line-height:1.14;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+.hero h1{font-size:clamp(1.1rem,5.3vw,2.5rem);white-space:nowrap;line-height:1.14;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
 .hero p{color:var(--muted);font-size:1.05rem;max-width:34rem;margin:0 0 26px}
 .hero-cta{display:flex;gap:6px 28px;flex-wrap:wrap}
 .btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;border-radius:999px;padding:12px 22px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -129,7 +129,7 @@ label.field,.field{display:grid;gap:6px;font-weight:700;font-size:.92rem}
 label.field input,label.field textarea{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:46px;font-weight:400}
 textarea{min-height:110px;resize:vertical}
 
-footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem;display:flex;justify-content:center;text-align:center;gap:16px;flex-wrap:wrap}
 
 /* drawer + modal + toast */
 .scrim{position:fixed;inset:0;background:rgba(10,10,14,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -209,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <main class="page wrap" id="page-home" data-page="home">
   <div class="hero">
     <div>
-      <h1>Beauty of<br>Imperfection</h1>
+      <h1>Beauty of Imperfection</h1>
     </div>
     <figure class="hero-img">
       <img data-asset="artwork-01.jpg" alt="Artwork with teal brushstrokes">
