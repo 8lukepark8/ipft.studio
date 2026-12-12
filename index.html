@@ -301,24 +301,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
     </div>
     <div class="inquiry">
       <div>
-        <p>If you have a question about an artwork or goods, fill out the form, copy your inquiry, and send it to the artist.</p>
-        <p>Including the artwork or product name will help us reply more quickly.</p>
-        <p>You can also reach out by Instagram DM at <a href="https://www.instagram.com/8lukepark8/" target="_blank" rel="noopener"><b>@8lukepark8</b></a>.</p>
+        <p>For inquiries, please contact us by email.</p>
+        <p><a href="mailto:8lukepark8@gmail.com"><b>8lukepark8@gmail.com</b></a></p>
       </div>
       <form id="inquiryForm">
         <label class="field">Name<input name="name" autocomplete="name" placeholder="Your name"></label>
-        <label class="field">Contact<input name="contact" autocomplete="email" placeholder="Email or phone"></label>
-        <div class="field"><span>Inquiry type</span>
-          <div class="choice-group" id="inquiryTypes" role="group" aria-label="Select inquiry type">
-            <button type="button" class="choice-btn" data-inquiry-type="Goods order" aria-pressed="true">Goods order</button>
-            <button type="button" class="choice-btn" data-inquiry-type="Artwork inquiry" aria-pressed="false">Artwork inquiry</button>
-            <button type="button" class="choice-btn" data-inquiry-type="Exhibition / rental" aria-pressed="false">Exhibition / rental</button>
-            <button type="button" class="choice-btn" data-inquiry-type="Other" aria-pressed="false">Other</button>
-          </div>
-          <input type="hidden" name="type" id="inquiryTypeValue" value="Goods order">
-        </div>
-        <label class="field">Message<textarea name="message" placeholder="Tell us the product and size you are interested in, or the artwork and your question."></textarea></label>
-        <button class="btn" type="submit">Copy inquiry</button>
+        <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="Your email"></label>
+        <label class="field">Message<textarea name="message" placeholder="Tell us the artwork or product name and your question."></textarea></label>
+        <button class="btn" type="submit">Send</button>
       </form>
     </div>
   </div>
@@ -583,24 +573,18 @@ document.body.addEventListener("click", function(e){
 });
 
 /* */
-document.getElementById("inquiryTypes").addEventListener("click", function(e){
-  var b = e.target.closest("[data-inquiry-type]"); if(!b) return;
-  document.getElementById("inquiryTypeValue").value = b.getAttribute("data-inquiry-type");
-  this.querySelectorAll("[data-inquiry-type]").forEach(function(btn){
-    btn.setAttribute("aria-pressed", String(btn === b));
-  });
-});
 document.getElementById("inquiryForm").addEventListener("submit", function(e){
   e.preventDefault();
   var f = new FormData(this);
-  var lines = ["[Artwork inquiry]",
-    "Name: " + (f.get("name")||""),
-    "Contact: " + (f.get("contact")||""),
-    "Inquiry type: " + f.get("type"),
-    "Message: " + (f.get("message")||"")];
-  copyText(lines.join("\n"), "Inquiry copied. Paste it into a message to the artist.");
+  var subject = "Inquiry from " + (f.get("name")||"");
+  var body = ["Name: " + (f.get("name")||""),
+    "Email: " + (f.get("email")||""),
+    "",
+    (f.get("message")||"")].join("\n");
+  var a = document.createElement("a");
+  a.href = "mailto:8lukepark8@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  document.body.appendChild(a); a.click(); a.remove();
 });
-
 /* */
 renderWorks();
 renderShopFilters();
