@@ -168,13 +168,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 .cart-empty{color:var(--muted);text-align:center;padding:44px 10px}
 .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:18px;background:rgba(10,10,14,.62)}
 .modal.open{display:grid}
-.modal-box{background:var(--surface);border-radius:0;max-width:880px;width:100%;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1.1fr .9fr;position:relative}
-.modal-box img{border-radius:0;width:100%;height:100%;min-height:320px;max-height:92dvh;object-fit:contain;background:transparent;display:block}
+.modal-box{background:var(--surface);border-radius:0;max-width:880px;width:100%;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1.1fr .9fr;position:relative;padding-top:48px}
+.modal-img-wrap{overflow:auto;max-height:calc(92dvh - 48px)}
+.modal-box img{border-radius:0;width:100%;height:auto;object-fit:contain;background:transparent;display:block;cursor:zoom-in}
+.modal-box img.zoomed{width:200%;max-width:none;cursor:zoom-out}
 .modal-body{padding:28px}
 .modal-body h2{margin:0 0 12px;font-size:1.7rem}
 .modal-body .desc{margin:0 0 18px}
 .modal-body .meta{color:var(--muted);margin:0}
-.modal-close{position:absolute;top:12px;right:12px;background:var(--surface)}
+.modal-close{position:absolute;top:8px;right:14px;background:none;border:none;box-shadow:none;font-size:1.25rem;line-height:1;padding:6px;cursor:pointer;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:700;border-radius:999px;padding:13px 22px;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -198,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   .search{margin-left:0;width:100%}
   .search input{width:100%;max-width:none}
   .modal-box{grid-template-columns:1fr}
-  .modal-box img{max-height:46dvh}
+  .modal-img-wrap{max-height:56dvh}
   .page-inner{padding:36px 0 56px}
 }
 .ptr{position:fixed;top:0;left:50%;transform:translate(-50%,-40px);width:28px;height:28px;display:grid;place-items:center;z-index:120;opacity:0;pointer-events:none;transition:opacity .15s;color:var(--ink)}
@@ -354,7 +356,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="icon-btn modal-close" id="closeModal" type="button" aria-label="Close">✕</button>
-    <img id="modalImg" data-asset="artwork-01.jpg" alt="">
+    <div class="modal-img-wrap"><img id="modalImg" data-asset="artwork-01.jpg" alt=""></div>
     <div class="modal-body">
       <h2 id="modalTitle"></h2>
       <p class="desc" id="modalDesc"></p>
@@ -578,7 +580,8 @@ document.getElementById("copyOrder").addEventListener("click", function(){
 
 /* */
 function openModal(w){
-  document.getElementById("modalImg").src = w.img;
+  var mi=document.getElementById("modalImg"); mi.classList.remove("zoomed"); mi.parentElement.scrollTop=0; mi.parentElement.scrollLeft=0;
+  mi.src = w.img;
   document.getElementById("modalImg").alt = w.title + " artwork image";
   document.getElementById("modalTitle").textContent = w.title;
   document.getElementById("modalDesc").textContent = w.desc || "";
@@ -588,6 +591,7 @@ function openModal(w){
 }
 function closeModal(){ document.getElementById("workModal").classList.remove("open"); }
 document.getElementById("closeModal").addEventListener("click", closeModal);
+document.getElementById("modalImg").addEventListener("click", function(){ this.classList.toggle("zoomed"); });
 document.getElementById("workModal").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeModal(); closeDrawer(); } });
 document.body.addEventListener("click", function(e){
