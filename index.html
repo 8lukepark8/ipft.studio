@@ -247,6 +247,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <p>Select an image to view it larger.</p>
     </div>
     <div class="toolbar">
+      <div class="option-group" id="yearFilters" role="group" aria-label="Filter by year"></div>
       <div class="search"><input id="searchInput" type="search" placeholder="Search titles" aria-label="Search artwork titles"></div>
     </div>
     <div class="grid" id="workGrid"></div>
@@ -444,9 +445,20 @@ function workMeta(w){
   return [w.material, w.size, w.year].filter(function(v){ return v && String(v).trim(); }).join(" · ");
 }
 
+var activeYear = "All";
+function renderYearFilters(){
+  var years = ["All"].concat(Array.from(new Set(works.map(function(w){return w.year;}).filter(Boolean))).sort().reverse());
+  document.getElementById("yearFilters").innerHTML = years.map(function(y){
+    return '<button type="button" class="filter" data-year="'+esc(y)+'" aria-pressed="'+(y===activeYear)+'">'+esc(y)+'</button>';
+  }).join("");
+}
+document.getElementById("yearFilters").addEventListener("click", function(e){
+  var b=e.target.closest("[data-year]"); if(!b) return;
+  activeYear=b.getAttribute("data-year"); renderYearFilters(); renderWorks();
+});
 function renderWorks(){
   var q = document.getElementById("searchInput").value.trim();
-  var list = works.filter(function(w){ return !q || w.title.indexOf(q)>=0; });
+  var list = works.filter(function(w){ return (activeYear==="All" || w.year===activeYear) && (!q || w.title.indexOf(q)>=0); });
   var grid = document.getElementById("workGrid");
   if(!list.length){
     grid.innerHTML = '<div class="empty">No artwork matches that title. Please try another search.</div>';
@@ -659,6 +671,7 @@ document.getElementById("inquiryForm").addEventListener("submit", function(e){
     }
   },{passive:true});
 })();
+renderYearFilters();
 renderWorks();
 renderShopFilters();
 renderShop();
