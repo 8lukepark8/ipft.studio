@@ -57,7 +57,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .page-inner{padding:52px 0 72px}
 .page-head{margin-bottom:28px}
-.page-head h1{font-size:clamp(2rem,5vw,3rem);margin:0;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.page-head h1{font-size:clamp(1.4rem,3.5vw,2.1rem);margin:0;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .page-head p{color:var(--muted);margin:10px 0 0;max-width:42rem}
 
 /* home */
@@ -183,7 +183,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 }
 @media (max-width:640px){
   .nav{flex-wrap:wrap;padding-top:8px;gap:6px}
-  .cart-btn{margin-left:auto}
+  .cart-btn{margin-left:auto;min-height:26px;padding:2px 6px}
+  .cart-btn svg{width:20px;height:20px}
+  .cart-count{top:-4px;right:-2px;min-width:15px;height:15px;font-size:.62rem;padding:0 4px}
   .nav-links{order:3;width:100%;margin:0;justify-content:space-between;border-top:1px solid var(--line);padding:4px 0 8px}
   .nav-links a{padding:8px 11px;font-size:.92rem;white-space:nowrap}
   .brand{font-size:.88rem;letter-spacing:.1em}
