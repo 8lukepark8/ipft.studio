@@ -90,8 +90,9 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 .search input::placeholder{color:var(--muted)}
 .search input:focus{border-bottom:2px solid var(--ink);padding-bottom:9px}
 .lang-menu{position:relative;margin-left:14px}
+.lang-arrow{font-size:.7rem;color:var(--muted)}
 .lang-menu>button{font-size:.82rem;font-weight:700;color:var(--ink);padding:6px 2px;letter-spacing:.04em}
-.lang-list{position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:56px;z-index:60}
+.lang-list{position:absolute;right:0;top:100%;background:#fff;border:0;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;min-width:56px;z-index:60}
 .lang-list[hidden]{display:none}
 .lang-list button{font-size:.82rem;font-weight:500;color:var(--muted);padding:8px 12px;text-align:left;letter-spacing:.04em}
 .lang-list button[aria-pressed="true"]{font-weight:700;color:var(--ink)}
@@ -235,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <a href="#about" data-route="about" data-i18n="about">About</a>
       <a href="#inquiry" data-route="inquiry" data-i18n="contact">Contact</a>
     </nav>
-    <div class="lang-menu"><button type="button" id="langToggle" aria-haspopup="true" aria-expanded="false">EN</button><div class="lang-list" id="langList" hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">KO</button><button type="button" data-lang="ja">JP</button></div></div>
+    <div class="lang-menu"><button type="button" id="langToggle" aria-haspopup="true" aria-expanded="false"><span class="lang-arrow">▾</span> <span id="langCode">EN</span></button><div class="lang-list" id="langList" hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">KO</button><button type="button" data-lang="ja">JP</button></div></div>
     <button class="cart-btn" id="openCart" type="button" hidden aria-label="Cart" title="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
@@ -731,7 +732,7 @@ function applyLang(lang){
   var sb = document.getElementById("statementBody"); if(sb) sb.innerHTML = t("statementBody");
   var si = document.getElementById("searchInput"); if(si) si.placeholder = t("search");
   document.querySelectorAll(".lang-list button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===lang)); });
-  var lt=document.getElementById("langToggle"); if(lt) lt.textContent={en:"EN",ko:"KO",ja:"JP"}[lang];
+  var lt=document.getElementById("langToggle"); if(lt) lt.innerHTML='<span class="lang-arrow">▾</span> '+{en:"EN",ko:"KO",ja:"JP"}[lang];
   renderThoughts(); renderYearFilters(); renderWorks(); renderShopFilters(); renderShop();
 }
 document.querySelectorAll(".lang-list button").forEach(function(b){
