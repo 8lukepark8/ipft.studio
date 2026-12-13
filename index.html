@@ -117,6 +117,8 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 
 /* about */
 .artist-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-bottom:56px}
+.insta-link{color:var(--ink);display:inline-flex;padding:4px}
+.insta-link svg{width:24px;height:24px;display:block}
 .artist-hero h1{font-size:clamp(1.82rem,4.9vw,3.22rem);line-height:1.08;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
 .artist-hero .kr{font-size:1.25rem;font-weight:700;margin:0 0 18px}
 .artist-hero .handle{color:var(--muted);margin:0 0 26px}
@@ -268,8 +270,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
         <h1>LUKE PARK</h1>
         <p class="handle">Instagram <b>@8lukepark8</b> · New works and studio process are shared first on Instagram.</p>
         <div class="hero-cta">
-          <a class="btn" href="https://www.instagram.com/8lukepark8/" target="_blank" rel="noopener">View Instagram</a>
-          <a class="btn ghost" href="#works" data-route="works">View works</a>
+          <a class="insta-link" href="https://www.instagram.com/8lukepark8/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         </div>
       </div>
       <figure class="hero-img">
