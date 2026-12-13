@@ -201,6 +201,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   .modal-box img{max-height:46dvh}
   .page-inner{padding:36px 0 56px}
 }
+.ptr{position:fixed;top:0;left:50%;transform:translate(-50%,-48px);width:36px;height:36px;border-radius:999px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;z-index:120;opacity:0;pointer-events:none;transition:opacity .15s}
+.ptr svg{width:18px;height:18px}
+.ptr.spin svg{animation:ptrspin .7s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -332,6 +336,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   <span>Imperfection Studio All Rights Reserved</span>
 </footer>
 
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="cartDrawer" aria-label="Cart" aria-hidden="true">
   <div class="drawer-head">
@@ -600,6 +605,41 @@ document.getElementById("inquiryForm").addEventListener("submit", function(e){
   document.body.appendChild(a); a.click(); a.remove();
 });
 /* */
+/* pull to refresh */
+(function(){
+  var ptr=document.getElementById("ptr"),startY=null,dist=0,ready=false;
+  function blocked(){
+    var d=document.getElementById("cartDrawer"),m=document.getElementById("modal");
+    return (d&&d.getAttribute("aria-hidden")==="false")||(m&&!m.hidden);
+  }
+  document.addEventListener("touchstart",function(e){
+    if(window.scrollY<=0&&!blocked()){startY=e.touches[0].clientY;dist=0;ready=false;}
+    else startY=null;
+  },{passive:true});
+  document.addEventListener("touchmove",function(e){
+    if(startY===null)return;
+    dist=e.touches[0].clientY-startY;
+    if(dist>0&&window.scrollY<=0){
+      e.preventDefault();
+      var pull=Math.min(dist*0.5,90);
+      ptr.style.opacity="1";
+      ptr.style.transform="translate(-50%,"+(pull-40)+"px) rotate("+(pull*3)+"deg)";
+      ready=dist>140;
+    }
+  },{passive:false});
+  document.addEventListener("touchend",function(){
+    if(startY===null)return;
+    startY=null;
+    if(ready){
+      ptr.classList.add("spin");
+      ptr.style.transform="translate(-50%,14px)";
+      setTimeout(function(){location.reload();},250);
+    }else{
+      ptr.style.opacity="0";
+      ptr.style.transform="translate(-50%,-48px)";
+    }
+  },{passive:true});
+})();
 renderWorks();
 renderShopFilters();
 renderShop();
