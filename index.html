@@ -698,18 +698,7 @@ document.getElementById("inquiryForm").addEventListener("submit", function(e){
   },{passive:true});
 })();
 var thoughts = [
-  {"date": "2026", "title": "The Path", "body": "Only after walking a path
-can some things be seen.
-So I keep walking the same path,
-and only when I turn and walk it again
-can I clear away what is unnecessary.
-And only when I walk that path
-yet again
-can I fill in what is needed.
-If a path I happen upon
-is beautifully kept,
-that path is one someone has
-turned back and walked countless times."}
+  {"date": "2026", "title": "The Path", "body": "Only after walking a path\ncan some things be seen.\nSo I keep walking the same path,\nand only when I turn and walk it again\ncan I clear away what is unnecessary.\nAnd only when I walk that path\nyet again\ncan I fill in what is needed.\nIf a path I happen upon\nis beautifully kept,\nthat path is one someone has\nturned back and walked countless times."}
 ];
 function renderThoughts(){
   document.getElementById("thoughtGrid").innerHTML = thoughts.map(function(th,i){
@@ -726,36 +715,8 @@ ja:{works:"作品",thoughts:"思索",shop:"ショップ",about:"紹介",contact:
 statementBody:"<p>Luke Parkは、空白のまま残した画面に最も抑制された痕跡だけを加え、不完全さの美学から新しい美しさを築いていきます。弘益大学で経営学を学び、同大学で芸術文化経営の修士号を取得し、長く日本の伝統文化に関心を持ってきました。特に枯山水の庭園の感覚が彼の絵画の在り方を形づくり、その影響のもとで余分な要素を削ぎ落とし、筆の動きだけでメッセージを伝えます。</p><p>作家にとって、画面に何かを置くことは不完全さを露わにすることです。だからこそ彼の制作は、その不完全さを認め、完成へ向かう過程の中で美しさを見出すことに近いのです。近作は自然の形を画面に描き、休息と回復を語り、見る人に立ち止まることを促します。目に見えるものの向こうにある生の本質を見つめ、所有への欲望に満ちた今この瞬間に必要な姿勢を静かに差し出します。</p>"}
 };
 var THOUGHTS_I18N = {
-ko:[{"title": "길", "body": "길을 지나오고 나서야
-보이는 것들이 있다
-그래서 같은 길을
-계속해서 걷고
-다시 돌아 걸을 때에야
-불필요한 것들을
-치워낼 수 있다
-그리고 그 길을
-다시 또 걸을 때에야
-필요한 것들을
-채워낼 수 있다
-우연히 마주한 어떤 길이
-아름답게 정돈되어 있다면
-그 길은 누군가가
-수 없이 다시 돌아 걸어온 길이다"}],
-ja:[{"title": "道", "body": "道を通り過ぎてからでなければ
-見えないものがある
-だから同じ道を
-歩き続け
-引き返して歩くときにこそ
-不必要なものを
-取り除くことができる
-そしてその道を
-また歩くときにこそ
-必要なものを
-満たすことができる
-偶然出会ったある道が
-美しく整えられているなら
-その道は誰かが
-幾度も引き返して歩いてきた道だ"}]
+ko:[{"title": "길", "body": "길을 지나오고 나서야\n보이는 것들이 있다\n그래서 같은 길을\n계속해서 걷고\n다시 돌아 걸을 때에야\n불필요한 것들을\n치워낼 수 있다\n그리고 그 길을\n다시 또 걸을 때에야\n필요한 것들을\n채워낼 수 있다\n우연히 마주한 어떤 길이\n아름답게 정돈되어 있다면\n그 길은 누군가가\n수 없이 다시 돌아 걸어온 길이다"}],
+ja:[{"title": "道", "body": "道を通り過ぎてからでなければ\n見えないものがある\nだから同じ道を\n歩き続け\n引き返して歩くときにこそ\n不必要なものを\n取り除くことができる\nそしてその道を\nまた歩くときにこそ\n必要なものを\n満たすことができる\n偶然出会ったある道が\n美しく整えられているなら\nその道は誰かが\n幾度も引き返して歩いてきた道だ"}]
 };
 var currentLang = localStorage.getItem("ipft-lang") || "en";
 if(!I18N[currentLang]) currentLang = "en";
