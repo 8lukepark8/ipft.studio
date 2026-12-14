@@ -729,7 +729,8 @@ document.getElementById("inquiryForm").addEventListener("submit", function(e){
 })();
 var thoughts = [
   {"date": "2026", "title": "The Path", "body": "Only after walking a path\ncan some things be seen.\nSo I keep walking the same path,\nand only when I turn and walk it again\ncan I clear away what is unnecessary.\nAnd only when I walk that path\nyet again\ncan I fill in what is needed.\nIf a path I happen upon\nis beautifully kept,\nthat path is one someone has\nturned back and walked countless times."}
-];
+,
+  {"date": "2026", "title": "Aura", "body": "Beyond the visible form of a painting, there is an atmosphere, an aura that rises from the work. That aura does not come from drawing a certain shape; it is where invisible things dwell — the artist's values, habits, and spirit, like a soul. That is what creates a work's own distinctive grace.\nAn artist whose daily life is not orderly cannot paint an orderly picture, and an artist who is not delicate cannot make a delicate work. A work of art is where the artist's soul and body become visible."}];
 function renderThoughts(){
   document.getElementById("thoughtGrid").innerHTML = thoughts.map(function(th,i){
     var loc = (typeof THOUGHTS_I18N!=="undefined" && THOUGHTS_I18N[currentLang] && THOUGHTS_I18N[currentLang][i]) || th;
