@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
-<meta name="build" content="1797217942">
+<meta name="build" content="1797218096">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -860,8 +860,9 @@ document.getElementById("arShot").addEventListener("click",function(){
   var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
   var ctx=c.getContext("2d");ctx.drawImage(v,0,0,c.width,c.height);
   var r=a.getBoundingClientRect(),vr=v.getBoundingClientRect();
-  var sx=c.width/vr.width,sy=c.height/vr.height;
-  ctx.drawImage(a,(r.left-vr.left)*sx,(r.top-vr.top)*sy,r.width*sx,r.height*sy);
+  var scale=Math.max(vr.width/c.width,vr.height/c.height);
+  var ox=(vr.width-c.width*scale)/2,oy=(vr.height-c.height*scale)/2;
+  ctx.drawImage(a,(r.left-vr.left-ox)/scale,(r.top-vr.top-oy)/scale,r.width/scale,r.height/scale);
   c.toBlob(async function(blob){
     var file=new File([blob],"imperfection-studio-ar.jpg",{type:"image/jpeg"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){}}
