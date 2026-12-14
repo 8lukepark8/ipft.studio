@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
-<meta name="build" content="1797218096">
+<meta name="build" content="1797218248">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -857,12 +857,13 @@ function closeAR(){document.getElementById("arView").classList.remove("open");if
 document.getElementById("arClose").addEventListener("click",closeAR);
 document.getElementById("arShot").addEventListener("click",function(){
   var v=document.getElementById("arVideo"),a=document.getElementById("arArt");
-  var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
-  var ctx=c.getContext("2d");ctx.drawImage(v,0,0,c.width,c.height);
+  var c=document.createElement("canvas");var vr0=v.getBoundingClientRect();c.width=Math.round(vr0.width*2);c.height=Math.round(vr0.height*2);
+  var ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  var vs=Math.max(c.width/v.videoWidth,c.height/v.videoHeight);
+  ctx.drawImage(v,(c.width-v.videoWidth*vs)/2,(c.height-v.videoHeight*vs)/2,v.videoWidth*vs,v.videoHeight*vs);
   var r=a.getBoundingClientRect(),vr=v.getBoundingClientRect();
-  var scale=Math.max(vr.width/c.width,vr.height/c.height);
-  var ox=(vr.width-c.width*scale)/2,oy=(vr.height-c.height*scale)/2;
-  ctx.drawImage(a,(r.left-vr.left-ox)/scale,(r.top-vr.top-oy)/scale,r.width/scale,r.height/scale);
+  var k=c.width/vr.width;
+  ctx.drawImage(a,(r.left-vr.left)*k,(r.top-vr.top)*k,r.width*k,r.height*k);
   c.toBlob(async function(blob){
     var file=new File([blob],"imperfection-studio-ar.jpg",{type:"image/jpeg"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){}}
