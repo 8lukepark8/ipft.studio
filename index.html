@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
+<meta name="build" content="1797217449">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -859,6 +860,13 @@ document.getElementById("arSize").addEventListener("input",function(){document.g
 art.addEventListener("pointerdown",function(e){drag={x:e.clientX-art.offsetLeft,y:e.clientY-art.offsetTop};art.setPointerCapture(e.pointerId);});
 art.addEventListener("pointermove",function(e){if(!drag)return;art.style.left=(e.clientX-drag.x)+"px";art.style.top=(e.clientY-drag.y)+"px";art.style.transform="none";});
 art.addEventListener("pointerup",function(){drag=null;});})();
+
+
+(function(){try{var b=document.querySelector('meta[name="build"]').content;
+fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+var m=t.match(/name="build" content="(\d+)"/);
+if(m&&m[1]!==b&&!location.search.includes("v="+m[1])) location.replace(location.pathname+"?v="+m[1]+location.hash);
+}).catch(function(){});}catch(e){}})();
 
 applyLang(currentLang);
 
