@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
-<meta name="build" content="1797235931">
+<meta name="build" content="1797236091">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -968,8 +968,8 @@ document.getElementById("arSave").addEventListener("click",async function(){
 });
 
 
-document.getElementById("homeHero").addEventListener("click",function(){document.getElementById("homePopup").style.display="block";});
-document.getElementById("homePopupClose").addEventListener("click",function(){document.getElementById("homePopup").style.display="none";});
+document.getElementById("homeHero").addEventListener("click",function(){document.getElementById("homePopup").style.display="block";document.body.style.overflow="hidden";});
+document.getElementById("homePopupClose").addEventListener("click",function(){document.getElementById("homePopup").style.display="none";document.body.style.overflow="";});
 
 
 function syncHomeEssay(){var l=currentLang;document.getElementById("homeEssayKo").style.display=l==="ko"?"block":"none";document.getElementById("homeEssayEn").style.display=l==="en"?"block":"none";document.getElementById("homeEssayJa").style.display=l==="ja"?"block":"none";}
