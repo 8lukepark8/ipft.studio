@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
-<meta name="build" content="1797493505">
+<meta name="build" content="1797640538">
 <link rel="canonical" href="https://ipft.studio/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -124,6 +124,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 9
 .card{background:transparent;border:0;border-radius:0;display:flex;flex-direction:column}
 .card .thumb{border:0;border-radius:0;padding:0;background:transparent;display:block;width:100%;overflow:hidden}
 .card .thumb img{border-radius:0;width:auto;height:auto;max-width:min(100%,640px);max-height:78vh;object-fit:contain;background:transparent;display:block;margin:0 auto}
+@media(min-width:768px){.grid:not(.grid-view) .card .thumb img{width:min(100%,var(--work-w,560px));max-width:100%;max-height:none}}
 .card .body{padding:20px 0 22px;display:flex;flex-direction:column;gap:6px;flex:1;align-items:center;text-align:center}
 .badge-row{display:flex;gap:10px;flex-wrap:wrap}
 .badge{font-size:.78rem;font-weight:500;background:transparent;border:0;border-radius:0;padding:0;color:var(--muted)}
@@ -631,8 +632,10 @@ function renderWorks(){
     return;
   }
   grid.innerHTML = list.map(function(w){
+    var m=String(w.size||"").match(/([0-9.]+)x([0-9.]+)cm(?: x ([0-9]+))?/);
+    var workW=m?Math.round(parseFloat(m[1])*(m[3]?parseInt(m[3],10):1)*560/109):560;
     return '<article class="card">'
-      + '<button type="button" class="thumb" data-detail="'+w.id+'" aria-label="'+esc(w.title)+' — view larger"><img src="'+w.img+'" alt="'+esc(w.title)+' artwork image" loading="lazy"></button>'
+      + '<button type="button" class="thumb" data-detail="'+w.id+'" aria-label="'+esc(w.title)+' — view larger"><img style="--work-w:'+workW+'px" src="'+w.img+'" alt="'+esc(w.title)+' artwork image" loading="lazy"></button>'
       + '<div class="body">'
       + '<h3>'+esc(w.title)+'</h3>'
       + (w.desc ? '<p class="desc">'+esc(w.desc)+'</p>' : '')
