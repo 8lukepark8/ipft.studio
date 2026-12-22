@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="9M_JnT_ahSaUQtaFO_Dz2pt2gArv8k_HoYlW2D8M3oQ" />
-<meta name="build" content="1797865224">
+<meta name="build" content="1797899449">
 <link rel="canonical" href="https://ipft.studio/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -987,7 +987,7 @@ art.addEventListener("pointerup",function(){drag=null;});})();
 
 
 (function(){try{var b=document.querySelector('meta[name="build"]').content;
-if(location.search.includes("v="+b))history.replaceState(null,"",location.pathname+location.hash);
+if(/[?&]v=\d+/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
 fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
 var m=t.match(/name="build" content="(\d+)"/);
 if(m&&m[1]!==b&&!location.search.includes("v="+m[1])) location.replace(location.pathname+"?v="+m[1]+location.hash);
